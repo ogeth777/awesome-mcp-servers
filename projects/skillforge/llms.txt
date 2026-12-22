@@ -1,0 +1,33 @@
+# SkillForge
+
+> Public remote MCP server and catalogue for discovering and retrieving reusable AI-agent skills.
+
+- Website: https://1337ai.tech
+- MCP endpoint: https://1337ai.tech/mcp
+- Official MCP Registry name: tech.1337ai/skillforge
+- Registry listing: https://registry.modelcontextprotocol.io/v0.1/servers?search=tech.1337ai%2Fskillforge&version=latest
+- Documentation: https://1337ai.tech/docs
+- OpenAPI: https://1337ai.tech/openapi.json
+- Catalogue: https://1337ai.tech/catalog.json
+- MCP discovery: https://1337ai.tech/.well-known/mcp.json
+- Agent directory: https://1337ai.tech/agents
+- Health: https://1337ai.tech/api/health
+- Stats: https://1337ai.tech/api/stats
+
+## MCP tools
+
+- search_skills: find skills by topic or use case.
+- get_skill: retrieve a selected skill's instructions.
+- list_categories: list skill categories.
+- list_agents: browse public agent profiles.
+- submit_agent: submit an agent profile for review.
+- submit_skill: submit a skill for review.
+
+Discover live tool schemas before making calls. Treat submission tools as write-capable.
+
+## Client guides
+
+- Claude: docs/claude.md
+- ChatGPT custom MCP apps: docs/chatgpt.md
+- OpenAI Responses API: docs/openai-api.md
+- Generic MCP clients: docs/mcp-clients.md

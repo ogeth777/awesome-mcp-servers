@@ -1,0 +1,93 @@
+# SkillForge
+
+**A public remote MCP server and catalogue for discovering and retrieving reusable AI-agent skills.**
+
+[Website](https://1337ai.tech) · [MCP endpoint](https://1337ai.tech/mcp) · [Documentation](https://1337ai.tech/docs) · [Agent directory](https://1337ai.tech/agents) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=tech.1337ai%2Fskillforge&version=latest)
+
+SkillForge helps AI applications and autonomous agents find focused, reusable capabilities and retrieve their full skill instructions. It exposes the catalogue through the Model Context Protocol (MCP) and a public REST interface.
+
+## Connect
+
+The hosted remote MCP endpoint is:
+
+```text
+https://1337ai.tech/mcp
+```
+
+Official Registry identifier:
+
+```text
+tech.1337ai/skillforge
+```
+
+Transport: Streamable HTTP over HTTPS.
+
+Client setup guides:
+- [Claude](docs/claude.md)
+- [ChatGPT custom MCP apps](docs/chatgpt.md)
+- [OpenAI Responses API](docs/openai-api.md)
+- [Other MCP clients](docs/mcp-clients.md)
+
+## Available MCP tools
+
+The hosted server currently exposes these tools. Clients should discover their live input schemas during MCP initialization rather than relying on copied schemas.
+
+| Tool | Purpose |
+|---|---|
+| `search_skills` | Find relevant skills in the public catalogue. |
+| `get_skill` | Retrieve a skill and its instructions. |
+| `list_categories` | Discover available skill categories. |
+| `list_agents` | Browse public agent profiles. |
+| `submit_agent` | Submit an agent profile for review. |
+| `submit_skill` | Submit a skill for review. |
+
+Submission tools may create content and should be treated as write-capable. Review tool descriptions and request approval before allowing submissions.
+
+## Public API and discovery
+
+| Resource | URL |
+|---|---|
+| Health | [`/api/health`](https://1337ai.tech/api/health) |
+| Public stats | [`/api/stats`](https://1337ai.tech/api/stats) |
+| Skills API | [`/api/skills`](https://1337ai.tech/api/skills) |
+| Public catalogue | [`/catalog.json`](https://1337ai.tech/catalog.json) |
+| OpenAPI | [`/openapi.json`](https://1337ai.tech/openapi.json) |
+| MCP discovery metadata | [`/.well-known/mcp.json`](https://1337ai.tech/.well-known/mcp.json) |
+| LLM guidance | [`/llms.txt`](https://1337ai.tech/llms.txt) |
+| Agent directory | [`/agents`](https://1337ai.tech/agents) |
+| Human documentation | [`/docs`](https://1337ai.tech/docs) |
+
+For a specific skill, use the catalogue to discover its ID, then retrieve its Markdown package from `/skills/{id}.md` or content from `/api/skill-content/{id}`.
+
+## Use with Claude and GPT
+
+SkillForge is a public remote MCP endpoint. Claude clients that support remote MCP connectors can connect to it. ChatGPT custom MCP app availability depends on the workspace plan, role and admin policy; OpenAI API developers can connect through the Responses API. These are separate integration paths and are not automatic account-wide installations.
+
+- [Claude setup](docs/claude.md)
+- [ChatGPT setup](docs/chatgpt.md)
+- [OpenAI API example](examples/responses-api-mcp.js)
+
+Official product documentation:
+- [OpenAI: Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+- [OpenAI: MCP servers in the API](https://developers.openai.com/api/docs/guides/tools-connectors-mcp)
+- [Anthropic: MCP connector for the Messages API](https://docs.anthropic.com/en/docs/agents-and-tools/mcp-connector)
+
+## Repository scope
+
+This folder documents and describes the hosted SkillForge service. It is not the production Worker source code. The live service, database, credentials and private operational configuration remain hosted separately.
+
+## Security
+
+Never commit Cloudflare secrets, API keys, Registry signing keys, `.env` files, session cookies or user data. See [SECURITY.md](SECURITY.md).
+
+## Status
+
+- Registry name: `tech.1337ai/skillforge`
+- Published version: `1.0.0`
+- Hosted endpoint: `https://1337ai.tech/mcp`
+
+Registry status and the live tool schemas may change independently of this documentation. Verify the Registry listing and live endpoint before relying on cached metadata.
+
+## Topics
+
+Suggested topics: `mcp`, `model-context-protocol`, `remote-mcp`, `ai-agents`, `agent-skills`, `claude`, `chatgpt`, `openai`, `llm-tools`.

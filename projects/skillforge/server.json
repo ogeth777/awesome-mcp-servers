@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "tech.1337ai/skillforge",
+  "title": "SkillForge",
+  "description": "Search and retrieve reusable AI agent skills via MCP and REST.",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://1337ai.tech/mcp"
+    }
+  ]
+}

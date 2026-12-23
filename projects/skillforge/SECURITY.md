@@ -18,7 +18,7 @@ The Registry private key proves control of the 1337ai.tech namespace. Keep it in
 
 ## Worker security expectations
 
-- Keep DNA_API_KEY and SKILLFORGE_ADMIN_KEY in Cloudflare Worker secrets.
+- Keep DNA_API_KEY and SKILLFORGE_ADMIN_KEY in Cloudflare Worker secrets. If authenticated staging E2E tests are enabled, mirror only the staging admin key into the GitHub Actions secret SKILLFORGE_STAGING_ADMIN_KEY; never use the production admin key.
 - Use the staging Wrangler configuration for development and validation.
 - Require authentication for moderation endpoints and rate-limit failed attempts.
 - Bound request body sizes and validate all untrusted input.

@@ -9,7 +9,7 @@ Thank you for helping improve SkillForge's source, documentation and integration
 3. Never include API keys, private signing keys, Cloudflare secrets or user data.
 4. Validate JSON files before submitting changes.
 5. For Worker changes, run npm install, npm run check and npx wrangler deploy --dry-run from worker/.
-6. For D1 changes, add a numbered SQL migration and test it against isolated staging before production.
+6. For D1 changes, add a numbered SQL migration and test it against isolated staging before production. For staging HTTP checks, use the opt-in scripts/http-smoke.mjs workflow; keep the staging workers.dev subdomain disabled outside test windows.
 7. Do not change the official Registry name or remote URL without coordinating with the project owner.
 
 ## Worker source

@@ -1,0 +1,36 @@
+name: SkillForge Worker CI
+
+on:
+  push:
+    paths:
+      - "projects/skillforge/**"
+      - ".github/workflows/skillforge-worker.yml"
+  pull_request:
+    paths:
+      - "projects/skillforge/**"
+      - ".github/workflows/skillforge-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Worker source and D1 baseline
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/skillforge/worker
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run source checks
+        run: npm run check
+      - name: Build Worker without deploying
+        run: npx wrangler deploy --dry-run

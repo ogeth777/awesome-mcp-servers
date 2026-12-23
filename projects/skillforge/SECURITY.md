@@ -1,6 +1,6 @@
 # Security policy
 
-This folder contains public documentation and integration metadata. The production service is hosted separately at https://1337ai.tech.
+SkillForge's public documentation and Cloudflare Worker source are maintained in this directory. The production service is hosted at https://1337ai.tech.
 
 ## Report a vulnerability
 
@@ -11,6 +11,17 @@ Do not publish exploit details, credentials, personal data or unpatched vulnerab
 - Cloudflare API tokens or account credentials;
 - application secrets or API keys;
 - MCP Registry signing/private keys;
-- `.env` files, access tokens, session cookies or user data.
+- .env, .dev.vars, local state or Wrangler cache files;
+- session cookies, customer data or production database exports.
 
-The Registry private key proves control of the `1337ai.tech` namespace. Keep it in a secure secret manager and never commit it to GitHub.
+The Registry private key proves control of the 1337ai.tech namespace. Keep it in a secure secret manager and never commit it to GitHub.
+
+## Worker security expectations
+
+- Keep DNA_API_KEY and SKILLFORGE_ADMIN_KEY in Cloudflare Worker secrets.
+- Use the staging Wrangler configuration for development and validation.
+- Require authentication for moderation endpoints and rate-limit failed attempts.
+- Bound request body sizes and validate all untrusted input.
+- Keep public analytics aggregated; do not expose raw visitor identifiers or API token hashes.
+- Back up D1 before production schema changes and test every migration on staging first.
+- Keep production deployment separate from CI dry-runs.

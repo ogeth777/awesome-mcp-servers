@@ -99,6 +99,7 @@ db.execute(
        VALUES(?,?,?,?,?,?,?,?)""",
     (collision_slug, "Existing", "DEVELOPMENT", "Existing fixture", "sparkles", "Intermediate", "Community Skill", "published"),
 )
+db.commit()  # Keep the collision fixture outside the transaction under test.
 try:
     approve_skill("ci-collision", collision_slug)
     raise AssertionError("duplicate skill slug should have failed")

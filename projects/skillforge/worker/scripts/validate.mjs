@@ -7,15 +7,18 @@ const root = resolve(here, "..");
 const projectRoot = resolve(root, "..");
 const read = (p) => readFileSync(resolve(root, p), "utf8");
 const worker = read("src/index.js");
+const safeJson = read("src/safe-json.js");
 const migration = read("migrations/0001_initial.sql");
 const seed = read("seed/skills.sql");
 const manifest = JSON.parse(readFileSync(resolve(projectRoot, "server.json"), "utf8"));
 const checks = [
  ["D3 adapter is an explicit npm dependency", worker.includes('from "@d3-inc/d3-dna-cloudflare-adapter"')],
  ["Worker entry point is wrapped", worker.includes("export default withD3Edge(")],
- ["bounded JSON reader is present", worker.includes("sfReadJson=async(request,maxBytes)")],
+ ["bounded JSON parser is imported", worker.includes('readJsonBody as sfReadJson from "./safe-json.js"')],
+ ["bounded JSON parser enforces streamed size", safeJson.includes("total > maxBytes")],
+ ["bounded JSON parser rejects invalid UTF-8", safeJson.includes('new TextDecoder("utf-8", { fatal: true })')],
  ["unbounded request.json() is absent", !worker.includes("request.json()")],
- ["streamed body size is enforced", worker.includes("total>maxBytes")],
+ ["streamed body size is enforced", safeJson.includes("total > maxBytes")],
  ["admin authentication is implemented", worker.includes("SKILLFORGE_ADMIN_KEY")],
  ["API registration migration exists", migration.includes("CREATE TABLE IF NOT EXISTS api_client_registrations")],
  ["skill version history migration exists", migration.includes("CREATE TABLE IF NOT EXISTS skill_versions")],

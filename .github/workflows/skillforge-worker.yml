@@ -10,6 +10,12 @@ on:
       - "projects/skillforge/**"
       - ".github/workflows/skillforge-worker.yml"
   workflow_dispatch:
+    inputs:
+      run_http_smoke:
+        description: Run HTTP checks against the isolated staging Worker (requires temporary workers.dev access)
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -41,3 +47,22 @@ jobs:
             echo "Duplicate object keys must be fixed before release."
             exit 1
           fi
+
+  staging-http-smoke:
+    name: Staging HTTP smoke tests
+    if: (github.event_name == 'push' && contains(github.event.head_commit.message, '[staging-smoke]')) || (github.event_name == 'workflow_dispatch' && inputs.run_http_smoke == true)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/skillforge/worker
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Test isolated staging HTTP endpoints and MCP
+        run: node scripts/http-smoke.mjs
+        env:
+          SKILLFORGE_SMOKE_URL: https://skillforge-hub-staging.aleksandrovich-nft.workers.dev

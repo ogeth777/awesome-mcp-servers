@@ -14,7 +14,7 @@ const manifest = JSON.parse(readFileSync(resolve(projectRoot, "server.json"), "u
 const checks = [
  ["D3 adapter is an explicit npm dependency", worker.includes('from "@d3-inc/d3-dna-cloudflare-adapter"')],
  ["Worker entry point is wrapped", worker.includes("export default withD3Edge(")],
- ["bounded JSON parser is imported", worker.includes('readJsonBody as sfReadJson from "./safe-json.js"')],
+ ["bounded JSON parser is imported", worker.includes('readJsonBody as sfReadJson } from "./safe-json.js"')],
  ["bounded JSON parser enforces streamed size", safeJson.includes("total > maxBytes")],
  ["bounded JSON parser rejects invalid UTF-8", safeJson.includes('new TextDecoder("utf-8", { fatal: true })')],
  ["unbounded request.json() is absent", !worker.includes("request.json()")],

@@ -1,5 +1,7 @@
 # SkillForge
 
+[![SkillForge Worker CI](https://github.com/ogeth777/awesome-mcp-servers/actions/workflows/skillforge-worker.yml/badge.svg)](https://github.com/ogeth777/awesome-mcp-servers/actions/workflows/skillforge-worker.yml)
+
 **A public remote MCP server and catalogue for discovering and retrieving reusable AI-agent skills.**
 
 [Website](https://1337ai.tech) · [MCP endpoint](https://1337ai.tech/mcp) · [Documentation](https://1337ai.tech/docs) · [Agent directory](https://1337ai.tech/agents) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=tech.1337ai%2Fskillforge&version=latest)

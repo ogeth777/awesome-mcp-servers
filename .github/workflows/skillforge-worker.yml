@@ -40,6 +40,8 @@ jobs:
         run: npm run check
       - name: Test D1 migration and seed with SQLite
         run: python3 scripts/test-d1-sql.py
+      - name: Test moderation transactions with SQLite
+        run: python3 scripts/test-moderation.py
       - name: Build Worker without deploying
         shell: bash
         run: |

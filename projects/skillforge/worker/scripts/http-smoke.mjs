@@ -71,7 +71,7 @@ for (const path of ["/", "/docs", "/integrate", "/agents", "/skills/deep-researc
   });
 }
 await check("homepage has canonical metadata, Open Graph and JSON-LD", async () => {
-  const response = await expectStatus("/");
+  const response = await expectStatus("/", 200);
   const html = await response.text();
   assert.match(html, /<link rel="canonical" href="https:\/\/1337ai\.tech\/">/);
   assert.match(html, /property="og:title"/);
@@ -83,7 +83,7 @@ await check("homepage has canonical metadata, Open Graph and JSON-LD", async () 
 });
 await check("trust pages are server-rendered and canonical", async () => {
   for (const path of ["/about", "/contact", "/privacy", "/terms", "/security"]) {
-    const response = await expectStatus(path);
+    const response = await expectStatus(path, 200);
     const html = await response.text();
     assert.match(response.headers.get("content-type") || "", /text\/html/);
     assert.match(html, new RegExp('<link rel="canonical" href="https:\\/\\/1337ai\\.tech' + path.replaceAll("/", "\\/") + '">'));
@@ -91,15 +91,15 @@ await check("trust pages are server-rendered and canonical", async () => {
   }
 });
 await check("agent instructions and homepage Markdown are available", async () => {
-  const agents = await expectStatus("/agents.md");
+  const agents = await expectStatus("/agents.md", 200);
   assert.match(agents.headers.get("content-type") || "", /text\/markdown/);
   assert.match(await agents.text(), /Safe use/);
-  const index = await expectStatus("/index.md");
+  const index = await expectStatus("/index.md", 200);
   assert.match(index.headers.get("content-type") || "", /text\/markdown/);
   assert.match(await index.text(), /Skill catalogue/);
 });
 await check("llms.txt is a useful Markdown index with working sample links", async () => {
-  const response = await expectStatus("/llms.txt");
+  const response = await expectStatus("/llms.txt", 200);
   assert.match(response.headers.get("content-type") || "", /text\/markdown/);
   const body = await response.text();
   assert.match(body, /^# SkillForge/);
@@ -108,14 +108,14 @@ await check("llms.txt is a useful Markdown index with working sample links", asy
   assert.ok(body.length < 50000);
 });
 await check("security.txt follows the responsible disclosure format", async () => {
-  const response = await expectStatus("/.well-known/security.txt");
+  const response = await expectStatus("/.well-known/security.txt", 200);
   const body = await response.text();
   assert.match(body, /^Contact: https:\/\/github\.com\//m);
   assert.match(body, /^Expires: 2027-/m);
   assert.match(body, /^Policy: https:\/\/1337ai\.tech\/security$/m);
 });
 await check("sitemap includes trust and agent-facing pages", async () => {
-  const response = await expectStatus("/sitemap.xml");
+  const response = await expectStatus("/sitemap.xml", 200);
   const body = await response.text();
   for (const path of ["/about", "/contact", "/privacy", "/terms", "/security", "/agents.md", "/llms.txt"]) {
     assert.ok(body.includes(path), "missing " + path + " from sitemap");

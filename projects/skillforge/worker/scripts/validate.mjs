@@ -19,7 +19,7 @@ const checks = [
  ["bounded JSON parser rejects invalid UTF-8", safeJson.includes('new TextDecoder("utf-8", { fatal: true })')],
  ["unbounded request.json() is absent", !worker.includes("request.json()")],
  ["streamed body size is enforced", safeJson.includes("total > maxBytes")],
- ["OpenAPI analytics path is declared only once", (worker.match(/"\\/api\\/analytics":\\{/g) || []).length === 2],
+ ["OpenAPI analytics path is declared only once", (worker.match(/"\\/api\\/analytics":\\{/g) || []).length === 1],
  ["admin authentication is implemented", worker.includes("SKILLFORGE_ADMIN_KEY")],
  ["API registration migration exists", migration.includes("CREATE TABLE IF NOT EXISTS api_client_registrations")],
  ["skill version history migration exists", migration.includes("CREATE TABLE IF NOT EXISTS skill_versions")],

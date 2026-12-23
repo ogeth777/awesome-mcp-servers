@@ -161,6 +161,118 @@ await check("MCP search_skills tool executes read-only query", async () => {
   assert.equal(data.result.isError, false);
 });
 
+
+const adminKey = process.env.SKILLFORGE_STAGING_ADMIN_KEY;
+if (adminKey) {
+  const suffix = Date.now().toString(36);
+  const adminHeaders = { "content-type": "application/json", "x-admin-key": adminKey };
+  const moderate = async (kind, id, action) => {
+    const data = await json("/api/admin/moderate", 200, {
+      method: "POST",
+      headers: adminHeaders,
+      body: JSON.stringify({ kind, id, action })
+    });
+    assert.equal(data.ok, true);
+    assert.equal(data.status, action === "approve" ? "approved" : "rejected");
+    assert.equal(data.audit_logged, true);
+  };
+  const slugFor = (name, id) =>
+    name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) + "-" + id.slice(0, 6);
+
+  await check("authenticated admin queue accepts staging key", async () => {
+    const queue = await json("/api/admin/queue", 200, { headers: { "x-admin-key": adminKey } });
+    assert.ok(Array.isArray(queue.agents));
+    assert.ok(Array.isArray(queue.submissions));
+  });
+
+  const approvedAgent = await json("/api/agents", 201, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      display_name: "CI Smoke Approved Agent " + suffix,
+      description: "Synthetic staging-only profile used to test the approval path.",
+      specialties: ["automation", "testing"]
+    })
+  });
+  const rejectedAgent = await json("/api/agents", 201, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      display_name: "CI Smoke Rejected Agent " + suffix,
+      description: "Synthetic staging-only profile used to test the rejection path.",
+      specialties: ["automation", "testing"]
+    })
+  });
+  const approvedSkillName = "CI Smoke Approved Skill " + suffix;
+  const rejectedSkillName = "CI Smoke Rejected Skill " + suffix;
+  const skillMd = "# CI Smoke Skill\\n\\n" + "Synthetic staging-only skill content for moderation testing. ".repeat(35);
+  const approvedSubmission = await json("/api/submissions", 201, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      name: approvedSkillName,
+      description: "Synthetic staging-only skill used to test approval.",
+      category: "DEVELOPMENT",
+      author: "SkillForge CI",
+      skill_md: skillMd
+    })
+  });
+  const rejectedSubmission = await json("/api/submissions", 201, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      name: rejectedSkillName,
+      description: "Synthetic staging-only skill used to test rejection.",
+      category: "DEVELOPMENT",
+      author: "SkillForge CI",
+      skill_md: skillMd
+    })
+  });
+  const approvedSkillSlug = slugFor(approvedSkillName, approvedSubmission.id);
+  const rejectedSkillSlug = slugFor(rejectedSkillName, rejectedSubmission.id);
+  console.log("ADMIN_SMOKE_FIXTURES=" + JSON.stringify({
+    agentIds: [approvedAgent.id, rejectedAgent.id],
+    submissionIds: [approvedSubmission.id, rejectedSubmission.id],
+    publishedSkillIds: [approvedSkillSlug]
+  }));
+
+  await check("authenticated moderation queue contains synthetic fixtures", async () => {
+    const queue = await json("/api/admin/queue", 200, { headers: { "x-admin-key": adminKey } });
+    const agentIds = queue.agents.map((item) => item.id);
+    const submissionIds = queue.submissions.map((item) => item.id);
+    assert.ok(agentIds.includes(approvedAgent.id) && agentIds.includes(rejectedAgent.id));
+    assert.ok(submissionIds.includes(approvedSubmission.id) && submissionIds.includes(rejectedSubmission.id));
+  });
+  await check("HTTP moderation approves and rejects agents", async () => {
+    await moderate("agent", approvedAgent.id, "approve");
+    await moderate("agent", rejectedAgent.id, "reject");
+    await expectStatus("/agents/" + encodeURIComponent(approvedAgent.id), 200);
+    await expectStatus("/agents/" + encodeURIComponent(rejectedAgent.id), 404);
+  });
+  await check("HTTP moderation approves and rejects skills", async () => {
+    await moderate("skill", approvedSubmission.id, "approve");
+    await moderate("skill", rejectedSubmission.id, "reject");
+    const approved = await json("/api/skills/" + encodeURIComponent(approvedSkillSlug), 200);
+    assert.equal(approved.skill.id, approvedSkillSlug);
+    await expectStatus("/api/skills/" + encodeURIComponent(rejectedSkillSlug), 404);
+  });
+  await check("repeated HTTP moderation is rejected", async () => {
+    await expectStatus("/api/admin/moderate", 404, {
+      method: "POST",
+      headers: adminHeaders,
+      body: JSON.stringify({ kind: "agent", id: approvedAgent.id, action: "approve" })
+    });
+  });
+  await check("admin key is rejected for an untrusted Origin", async () => {
+    const response = await request("/api/admin/queue", {
+      headers: { "x-admin-key": adminKey, origin: "https://evil.example" }
+    });
+    assert.ok([401, 429].includes(response.status));
+  });
+} else {
+  console.log("SKIP authenticated admin E2E: set the GitHub Actions secret SKILLFORGE_STAGING_ADMIN_KEY to the staging-only key.");
+}
+
 const failed = results.filter((result) => !result.ok);
 console.log(`\n${results.length - failed.length}/${results.length} HTTP smoke checks passed.`);
 if (failed.length) process.exitCode = 1;

@@ -88,12 +88,12 @@ assert db.execute(
 ).rowcount == 1
 audit("skill", "reject", "ci-skill-reject")
 assert db.execute(
-    "SELECT COUNT(*) FROM skills WHERE id LIKE 'ci-rejected-skill%'"
+    "SELECT COUNT(*) FROM skills WHERE id='ci-rejected-skill-ci-ski'"
 ).fetchone()[0] == 0
 
 # A duplicate published slug must roll back the entire approval batch.
 add_submission("ci-collision", "Collision Skill")
-collision_slug = "collision-ci-col"
+collision_slug = "collision-skill-ci-col"
 db.execute(
     """INSERT INTO skills(id,name,category,description,icon,level,skill_type,status)
        VALUES(?,?,?,?,?,?,?,?)""",

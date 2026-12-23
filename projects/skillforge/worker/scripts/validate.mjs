@@ -8,6 +8,7 @@ const projectRoot = resolve(root, "..");
 const read = (p) => readFileSync(resolve(root, p), "utf8");
 const worker = read("src/index.js");
 const migration = read("migrations/0001_initial.sql");
+const seed = read("seed/skills.sql");
 const manifest = JSON.parse(readFileSync(resolve(projectRoot, "server.json"), "utf8"));
 const checks = [
  ["D3 adapter is an explicit npm dependency", worker.includes('from "@d3-inc/d3-dna-cloudflare-adapter"')],
@@ -19,6 +20,8 @@ const checks = [
  ["API registration migration exists", migration.includes("CREATE TABLE IF NOT EXISTS api_client_registrations")],
  ["skill version history migration exists", migration.includes("CREATE TABLE IF NOT EXISTS skill_versions")],
  ["skill reviews migration exists", migration.includes("CREATE TABLE IF NOT EXISTS skill_reviews")],
+ ["published skill seed contains 35 records", (seed.match(/INSERT OR IGNORE INTO skills/g) || []).length === 35],
+ ["seed excludes operational telemetry", !/INSERT OR IGNORE INTO (api_events|page_views|external_clients|api_clients)/i.test(seed)],
  ["MCP registry identity matches", manifest.name === "tech.1337ai/skillforge"],
  ["MCP endpoint matches production domain", manifest.remotes?.some((x) => x.url === "https://1337ai.tech/mcp")],
  ["Wrangler defaults to isolated staging", read("wrangler.toml").includes('name = "skillforge-hub-staging"') && read("wrangler.toml").includes("skillforge_test_20261223")]

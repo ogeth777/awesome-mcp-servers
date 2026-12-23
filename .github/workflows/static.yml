@@ -3,6 +3,10 @@ name: Deploy website to Pages
 on:
   push:
     branches: ["main"]
+    paths-ignore:
+      - "projects/skillforge/**"
+      - ".github/workflows/skillforge-worker.yml"
+      - ".github/workflows/static.yml"
   workflow_dispatch:
 
 permissions:

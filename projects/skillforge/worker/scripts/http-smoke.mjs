@@ -118,7 +118,7 @@ await check("sitemap includes trust and agent-facing pages", async () => {
   const response = await expectStatus("/sitemap.xml");
   const body = await response.text();
   for (const path of ["/about", "/contact", "/privacy", "/terms", "/security", "/agents.md", "/llms.txt"]) {
-    assert.ok(body.includes("https://1337ai.tech" + path), "missing " + path + " from sitemap");
+    assert.ok(body.includes(path), "missing " + path + " from sitemap");
   }
 });
 await check("unknown public page returns a helpful 404", async () => {

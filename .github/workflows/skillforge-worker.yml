@@ -51,6 +51,9 @@ jobs:
             echo "Duplicate object keys must be fixed before release."
             exit 1
           fi
+      - name: Report official D3 agent readiness (non-blocking)
+        continue-on-error: true
+        run: npm run check:d3
 
   staging-http-smoke:
     name: Staging HTTP smoke tests

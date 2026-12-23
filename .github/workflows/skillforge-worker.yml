@@ -70,3 +70,4 @@ jobs:
         run: node scripts/http-smoke.mjs
         env:
           SKILLFORGE_SMOKE_URL: https://skillforge-hub-staging.aleksandrovich-nft.workers.dev
+          SKILLFORGE_STAGING_ADMIN_KEY: ${{ secrets.SKILLFORGE_STAGING_ADMIN_KEY }}

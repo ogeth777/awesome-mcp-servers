@@ -86,6 +86,7 @@ Never commit Cloudflare secrets, API keys, Registry signing keys, .env files, se
 
 - Worker source validation, Wrangler dry-run, D1 migration/seed idempotence and moderation transaction/rollback regression tests: passed in GitHub Actions.
 - Isolated staging HTTP/MCP smoke suite: **27/27 checks passed**, including homepage canonical/Open Graph/JSON-LD metadata, trust pages, Markdown indexes, llms.txt, security.txt, sitemap coverage, helpful 404 behavior, REST validation, unauthenticated admin rejection and MCP discovery/search.
+- Official D3 Agent Readiness check: **ready = true, 4/4 checks passed** (`rules`, `reach`, `find`, `read`). CI rechecks the public D3 endpoint and reports its timestamp.
 - Staging workers.dev access is disabled outside test windows. The HTTP smoke workflow is manually gated by a `[staging-smoke]` commit marker.
 - Public trust pages and machine-readable agent guidance are included in the pending agent-readiness release.\n- Production Worker code and schema have not been deployed or migrated. Public audit requests may still appear in the site's normal analytics counters.
 - Authenticated admin approval/rejection still needs a final HTTP test with a securely supplied staging admin key before production release.

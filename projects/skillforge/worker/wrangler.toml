@@ -1,0 +1,14 @@
+name = "skillforge-hub-staging"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = false
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "skillforge_test_20261223"
+database_id = "66aba52b-5e95-4a0f-984a-ad2170e90f21"
+migrations_dir = "migrations"
+
+[observability]
+enabled = true

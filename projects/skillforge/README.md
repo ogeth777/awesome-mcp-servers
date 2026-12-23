@@ -10,15 +10,9 @@ SkillForge helps AI applications and autonomous agents find focused, reusable ca
 
 The hosted remote MCP endpoint is:
 
-```text
-https://1337ai.tech/mcp
-```
+    https://1337ai.tech/mcp
 
-Official Registry identifier:
-
-```text
-tech.1337ai/skillforge
-```
+Official Registry identifier: tech.1337ai/skillforge
 
 Transport: Streamable HTTP over HTTPS.
 
@@ -34,12 +28,12 @@ The hosted server currently exposes these tools. Clients should discover their l
 
 | Tool | Purpose |
 |---|---|
-| `search_skills` | Find relevant skills in the public catalogue. |
-| `get_skill` | Retrieve a skill and its instructions. |
-| `list_categories` | Discover available skill categories. |
-| `list_agents` | Browse public agent profiles. |
-| `submit_agent` | Submit an agent profile for review. |
-| `submit_skill` | Submit a skill for review. |
+| search_skills | Find relevant skills in the public catalogue. |
+| get_skill | Retrieve a skill and its instructions. |
+| list_categories | Discover available skill categories. |
+| list_agents | Browse public agent profiles. |
+| submit_agent | Submit an agent profile for review. |
+| submit_skill | Submit a skill for review. |
 
 Submission tools may create content and should be treated as write-capable. Review tool descriptions and request approval before allowing submissions.
 
@@ -47,17 +41,25 @@ Submission tools may create content and should be treated as write-capable. Revi
 
 | Resource | URL |
 |---|---|
-| Health | [`/api/health`](https://1337ai.tech/api/health) |
-| Public stats | [`/api/stats`](https://1337ai.tech/api/stats) |
-| Skills API | [`/api/skills`](https://1337ai.tech/api/skills) |
-| Public catalogue | [`/catalog.json`](https://1337ai.tech/catalog.json) |
-| OpenAPI | [`/openapi.json`](https://1337ai.tech/openapi.json) |
-| MCP discovery metadata | [`/.well-known/mcp.json`](https://1337ai.tech/.well-known/mcp.json) |
-| LLM guidance | [`/llms.txt`](https://1337ai.tech/llms.txt) |
-| Agent directory | [`/agents`](https://1337ai.tech/agents) |
-| Human documentation | [`/docs`](https://1337ai.tech/docs) |
+| Health | [API health](https://1337ai.tech/api/health) |
+| Public stats | [API stats](https://1337ai.tech/api/stats) |
+| Skills API | [Skills API](https://1337ai.tech/api/skills) |
+| Public catalogue | [catalog.json](https://1337ai.tech/catalog.json) |
+| OpenAPI | [openapi.json](https://1337ai.tech/openapi.json) |
+| MCP discovery metadata | [MCP discovery](https://1337ai.tech/.well-known/mcp.json) |
+| LLM guidance | [llms.txt](https://1337ai.tech/llms.txt) |
+| Agent directory | [Agents](https://1337ai.tech/agents) |
+| Human documentation | [Docs](https://1337ai.tech/docs) |
 
-For a specific skill, use the catalogue to discover its ID, then retrieve its Markdown package from `/skills/{id}.md` or content from `/api/skill-content/{id}`.
+For a specific skill, use the catalogue to discover its ID, then retrieve its Markdown package from /skills/{id}.md or content from /api/skill-content/{id}.
+
+## Source code and deployment
+
+The Cloudflare Worker source, Wrangler configuration, D1 baseline migration, validation script and CI workflow are maintained in [worker/](worker/README.md).
+
+The checked-in Wrangler configuration defaults to the isolated staging Worker and staging D1 database. CI performs source validation and a Wrangler dry-run only; it does not deploy. Production deployment remains a separate, manually reviewed release step after staging HTTP and database tests pass.
+
+The Worker uses the published [D3 DNA Cloudflare adapter](https://www.npmjs.com/package/@d3-inc/d3-dna-cloudflare-adapter), pinned to version 0.13.0.
 
 ## Use with Claude and GPT
 
@@ -72,22 +74,20 @@ Official product documentation:
 - [OpenAI: MCP servers in the API](https://developers.openai.com/api/docs/guides/tools-connectors-mcp)
 - [Anthropic: MCP connector for the Messages API](https://docs.anthropic.com/en/docs/agents-and-tools/mcp-connector)
 
-## Repository scope
-
-This folder documents and describes the hosted SkillForge service. It is not the production Worker source code. The live service, database, credentials and private operational configuration remain hosted separately.
-
 ## Security
 
-Never commit Cloudflare secrets, API keys, Registry signing keys, `.env` files, session cookies or user data. See [SECURITY.md](SECURITY.md).
+Never commit Cloudflare secrets, API keys, Registry signing keys, .env files, session cookies or user data. See [SECURITY.md](SECURITY.md) and the [Worker operations guide](worker/README.md).
 
 ## Status
 
-- Registry name: `tech.1337ai/skillforge`
-- Published version: `1.0.0`
-- Hosted endpoint: `https://1337ai.tech/mcp`
+- Registry name: tech.1337ai/skillforge
+- Published version: 1.0.0
+- Hosted endpoint: https://1337ai.tech/mcp
+- Worker source: worker/src/index.js
+- Default deployment target: isolated staging
 
 Registry status and the live tool schemas may change independently of this documentation. Verify the Registry listing and live endpoint before relying on cached metadata.
 
 ## Topics
 
-Suggested topics: `mcp`, `model-context-protocol`, `remote-mcp`, `ai-agents`, `agent-skills`, `claude`, `chatgpt`, `openai`, `llm-tools`.
+Suggested topics: mcp, model-context-protocol, remote-mcp, ai-agents, agent-skills, claude, chatgpt, openai, llm-tools.

@@ -83,7 +83,7 @@ Never commit Cloudflare secrets, API keys, Registry signing keys, .env files, se
 ## Current validation
 
 - Worker source validation, Wrangler dry-run, D1 migration/seed idempotence and moderation transaction/rollback regression tests: passed in GitHub Actions.
-- Isolated staging HTTP/MCP smoke suite: the baseline 20/20 checks passed. The agent-readiness PR adds coverage for homepage JSON-LD/canonical metadata, trust pages, Markdown indexes, llms.txt, security.txt, sitemap coverage and helpful 404 responses; the expanded suite verifies homepage metadata, trust pages, Markdown indexes, llms.txt, security.txt, sitemap coverage and helpful 404 responses against the isolated staging Worker.
+- Isolated staging HTTP/MCP smoke suite: **27/27 checks passed**, including homepage canonical/Open Graph/JSON-LD metadata, trust pages, Markdown indexes, llms.txt, security.txt, sitemap coverage, helpful 404 behavior, REST validation, unauthenticated admin rejection and MCP discovery/search.
 - Staging workers.dev access is disabled outside test windows. The HTTP smoke workflow is manually gated by a `[staging-smoke]` commit marker.
 - Public trust pages and machine-readable agent guidance are included in the pending agent-readiness release.\n- Production Worker code and schema have not been deployed or migrated. Public audit requests may still appear in the site's normal analytics counters.
 - Authenticated admin approval/rejection still needs a final HTTP test with a securely supplied staging admin key before production release.

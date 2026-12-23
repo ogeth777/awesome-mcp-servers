@@ -80,6 +80,14 @@ Official product documentation:
 
 Never commit Cloudflare secrets, API keys, Registry signing keys, .env files, session cookies or user data. See [SECURITY.md](SECURITY.md) and the [Worker operations guide](worker/README.md).
 
+## Current validation
+
+- Worker source validation and Wrangler dry-run: passed in GitHub Actions.
+- Isolated staging HTTP/MCP smoke suite: 20/20 checks passed, including health, stats, catalogue, public pages, sitemap/robots, unauthenticated admin rejection, REST validation, MCP initialization, tool discovery and read-only skill search.
+- Staging workers.dev access is disabled outside test windows.
+- Production Worker and production D1 have not been changed by this source/CI work.
+- Authenticated admin approval/rejection still needs a final HTTP test with a securely supplied staging admin key before production release.
+
 ## Status
 
 - Registry name: tech.1337ai/skillforge

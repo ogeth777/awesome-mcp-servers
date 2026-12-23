@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "check": "node --check src/index.js && node --check src/safe-json.js && node --check scripts/validate.mjs && node --check scripts/http-smoke.mjs && node --test && node scripts/validate.mjs",
-    "seed:staging": "wrangler d1 execute DB --remote --file=seed/skills.sql"
+    "seed:staging": "wrangler d1 execute DB --remote --file=seed/skills.sql",
+    "check:d3": "node scripts/d3-readiness.mjs"
   },
   "dependencies": {
     "@d3-inc/d3-dna-cloudflare-adapter": "0.13.0"

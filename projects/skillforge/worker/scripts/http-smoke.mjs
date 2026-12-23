@@ -14,12 +14,18 @@ async function check(name, run) {
     console.error("FAIL " + name + ": " + (error?.message || error));
   }
 }
-async function request(path, init) {
-  return fetch(base + path, { redirect: "manual", ...init });
+async function request(path, init = {}) {
+  const headers = new Headers(init.headers || {});
+  if (!headers.has("user-agent")) headers.set("user-agent", "Mozilla/5.0 (compatible; SkillForgeSmoke/1.0; +https://1337ai.tech)");
+  if (!headers.has("accept")) headers.set("accept", "text/html,application/json,application/xml,text/plain,*/*");
+  return fetch(base + path, { redirect: "manual", ...init, headers });
 }
 async function expectStatus(path, expected, init) {
   const response = await request(path, init);
-  assert.equal(response.status, expected, path + " returned " + response.status);
+  if (response.status !== expected) {
+    const body = (await response.clone().text()).slice(0, 240).replace(/\\s+/g, " ");
+    throw new Error(path + " returned " + response.status + "; body: " + body);
+  }
   return response;
 }
 async function json(path, expected = 200, init) {

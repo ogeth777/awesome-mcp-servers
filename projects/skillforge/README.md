@@ -63,6 +63,8 @@ The checked-in Wrangler configuration defaults to the isolated staging Worker an
 
 The Worker uses the published [D3 DNA Cloudflare adapter](https://www.npmjs.com/package/@d3-inc/d3-dna-cloudflare-adapter), pinned to version 0.13.0.
 
+After a production release, run `cd projects/skillforge/worker && npm run check:d3` to read the official D3 Agent Readiness result for `1337ai.tech`. Without `D3_API_KEY`, the script uses D3's newest public check (up to one hour old); with a D3 API key it requests a fresh check. Add `--require-ready` to make the command fail unless all four checks pass.
+
 ## Use with Claude and GPT
 
 SkillForge is a public remote MCP endpoint. Claude clients that support remote MCP connectors can connect to it. ChatGPT custom MCP app availability depends on the workspace plan, role and admin policy; OpenAI API developers can connect through the Responses API. These are separate integration paths and are not automatic account-wide installations.

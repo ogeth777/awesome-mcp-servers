@@ -25,6 +25,7 @@ This folder maintains the public SkillForge project documentation and the Cloudf
 
 - Run npm run check in worker/ before proposing source changes.
 - Run npx wrangler deploy --dry-run to validate the Worker bundle.
+- Use worker/scripts/http-smoke.mjs for the opt-in staging HTTP/MCP smoke suite; enable workers.dev only for the test window and disable it immediately afterward.
 - Test schema changes on the isolated staging D1 database first.
 - Do not deploy production or publish a Registry version without explicit authorization from the project owner.
 - Keep production deployment separate from the default staging configuration.

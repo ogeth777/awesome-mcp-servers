@@ -33,4 +33,11 @@ jobs:
       - name: Run source checks
         run: npm run check
       - name: Build Worker without deploying
-        run: npx wrangler deploy --dry-run
+        shell: bash
+        run: |
+          set -o pipefail
+          npx wrangler deploy --dry-run 2>&1 | tee /tmp/wrangler-dry-run.log
+          if grep -q "Duplicate key" /tmp/wrangler-dry-run.log; then
+            echo "Duplicate object keys must be fixed before release."
+            exit 1
+          fi

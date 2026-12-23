@@ -85,7 +85,7 @@ Never commit Cloudflare secrets, API keys, Registry signing keys, .env files, se
 - Worker source validation, Wrangler dry-run, D1 migration/seed idempotence and moderation transaction/rollback regression tests: passed in GitHub Actions.
 - Isolated staging HTTP/MCP smoke suite: 20/20 checks passed, including health, stats, catalogue, public pages, sitemap/robots, unauthenticated admin rejection, REST validation, MCP initialization, tool discovery and read-only skill search.
 - Staging workers.dev access is disabled outside test windows.
-- Production Worker and production D1 have not been changed by this source/CI work.
+- Production Worker code and schema have not been deployed or migrated. Public audit requests may still appear in the site's normal analytics counters.
 - Authenticated admin approval/rejection still needs a final HTTP test with a securely supplied staging admin key before production release.
 
 ## Status

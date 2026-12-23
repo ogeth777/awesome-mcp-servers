@@ -77,11 +77,18 @@ await check("raw SKILL.md download", async () => {
 await check("unknown skill API returns 404", async () => {
   await expectStatus("/api/skill-content/no-such-skill", 404);
 });
-await check("admin queue requires authentication", async () => {
-  await expectStatus("/api/admin/queue", 401);
+async function expectAuthBlocked(path, init) {
+  const response = await request(path, init);
+  assert.ok([401, 429].includes(response.status), path + " should reject unauthenticated access; got " + response.status);
+  const data = await response.json();
+  if (response.status === 401) assert.equal(data.error, "Unauthorized");
+  if (response.status === 429) assert.match(data.error, /Too many failed admin authentication attempts/);
+}
+await check("admin queue blocks unauthenticated access", async () => {
+  await expectAuthBlocked("/api/admin/queue");
 });
-await check("admin moderation requires authentication", async () => {
-  await expectStatus("/api/admin/moderate", 401, {
+await check("admin moderation blocks unauthenticated access", async () => {
+  await expectAuthBlocked("/api/admin/moderate", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ kind: "skill", id: "smoke-test", action: "approve" })

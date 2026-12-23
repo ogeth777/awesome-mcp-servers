@@ -70,6 +70,62 @@ for (const path of ["/", "/docs", "/integrate", "/agents", "/skills/deep-researc
     assert.match(response.headers.get("content-type") || "", /text\/html/);
   });
 }
+await check("homepage has canonical metadata, Open Graph and JSON-LD", async () => {
+  const response = await expectStatus("/");
+  const html = await response.text();
+  assert.match(html, /<link rel="canonical" href="https:\/\/1337ai\.tech\/">/);
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /name="twitter:card"/);
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.ok(blocks.length >= 2, "expected WebSite and SoftwareApplication JSON-LD");
+  for (const block of blocks) assert.ok(JSON.parse(block[1]));
+  assert.match(response.headers.get("link") || "", /rel="describedby"/);
+});
+await check("trust pages are server-rendered and canonical", async () => {
+  for (const path of ["/about", "/contact", "/privacy", "/terms", "/security"]) {
+    const response = await expectStatus(path);
+    const html = await response.text();
+    assert.match(response.headers.get("content-type") || "", /text\/html/);
+    assert.match(html, new RegExp('<link rel="canonical" href="https:\\/\\/1337ai\\.tech' + path.replaceAll("/", "\\/") + '">'));
+    assert.match(html, /<h1>/);
+  }
+});
+await check("agent instructions and homepage Markdown are available", async () => {
+  const agents = await expectStatus("/agents.md");
+  assert.match(agents.headers.get("content-type") || "", /text\/markdown/);
+  assert.match(await agents.text(), /Safe use/);
+  const index = await expectStatus("/index.md");
+  assert.match(index.headers.get("content-type") || "", /text\/markdown/);
+  assert.match(await index.text(), /Skill catalogue/);
+});
+await check("llms.txt is a useful Markdown index with working sample links", async () => {
+  const response = await expectStatus("/llms.txt");
+  assert.match(response.headers.get("content-type") || "", /text\/markdown/);
+  const body = await response.text();
+  assert.match(body, /^# SkillForge/);
+  assert.match(body, /https:\/\/1337ai\.tech\/about/);
+  assert.match(body, /https:\/\/1337ai\.tech\/skills\/deep-researcher\.md/);
+  assert.ok(body.length < 50000);
+});
+await check("security.txt follows the responsible disclosure format", async () => {
+  const response = await expectStatus("/.well-known/security.txt");
+  const body = await response.text();
+  assert.match(body, /^Contact: https:\/\/github\.com\//m);
+  assert.match(body, /^Expires: 2027-/m);
+  assert.match(body, /^Policy: https:\/\/1337ai\.tech\/security$/m);
+});
+await check("sitemap includes trust and agent-facing pages", async () => {
+  const response = await expectStatus("/sitemap.xml");
+  const body = await response.text();
+  for (const path of ["/about", "/contact", "/privacy", "/terms", "/security", "/agents.md", "/llms.txt"]) {
+    assert.ok(body.includes("https://1337ai.tech" + path), "missing " + path + " from sitemap");
+  }
+});
+await check("unknown public page returns a helpful 404", async () => {
+  const response = await expectStatus("/this-page-should-not-exist", 404);
+  assert.match(response.headers.get("content-type") || "", /text\/html/);
+  assert.match(await response.text(), /Return to SkillForge/);
+});
 await check("raw SKILL.md download", async () => {
   const response = await expectStatus("/skills/deep-researcher.md", 200);
   assert.match(await response.text(), /Deep Research Analyst/);

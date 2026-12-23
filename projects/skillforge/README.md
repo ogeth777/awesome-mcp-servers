@@ -4,7 +4,7 @@
 
 **A public remote MCP server and catalogue for discovering and retrieving reusable AI-agent skills.**
 
-[Website](https://1337ai.tech) · [MCP endpoint](https://1337ai.tech/mcp) · [Documentation](https://1337ai.tech/docs) · [Agent directory](https://1337ai.tech/agents) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=tech.1337ai%2Fskillforge&version=latest)
+[Website](https://1337ai.tech) · [About](https://1337ai.tech/about) · [Agent instructions](https://1337ai.tech/agents.md) · [Privacy](https://1337ai.tech/privacy) · [Terms](https://1337ai.tech/terms) · [Security](https://1337ai.tech/.well-known/security.txt) · [MCP endpoint](https://1337ai.tech/mcp) · [Documentation](https://1337ai.tech/docs) · [Agent directory](https://1337ai.tech/agents) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=tech.1337ai%2Fskillforge&version=latest)
 
 SkillForge helps AI applications and autonomous agents find focused, reusable capabilities and retrieve their full skill instructions. It exposes the catalogue through the Model Context Protocol (MCP) and a public REST interface.
 
@@ -49,7 +49,7 @@ Submission tools may create content and should be treated as write-capable. Revi
 | Public catalogue | [catalog.json](https://1337ai.tech/catalog.json) |
 | OpenAPI | [openapi.json](https://1337ai.tech/openapi.json) |
 | MCP discovery metadata | [MCP discovery](https://1337ai.tech/.well-known/mcp.json) |
-| LLM guidance | [llms.txt](https://1337ai.tech/llms.txt) |
+| LLM guidance | [llms.txt](https://1337ai.tech/llms.txt) |\n| Agent instructions | [agents.md](https://1337ai.tech/agents.md) |\n| Markdown homepage | [index.md](https://1337ai.tech/index.md) |\n| Security policy | [security](https://1337ai.tech/security) |\n| Responsible disclosure | [security.txt](https://1337ai.tech/.well-known/security.txt) |
 | Agent directory | [Agents](https://1337ai.tech/agents) |
 | Human documentation | [Docs](https://1337ai.tech/docs) |
 
@@ -83,9 +83,9 @@ Never commit Cloudflare secrets, API keys, Registry signing keys, .env files, se
 ## Current validation
 
 - Worker source validation, Wrangler dry-run, D1 migration/seed idempotence and moderation transaction/rollback regression tests: passed in GitHub Actions.
-- Isolated staging HTTP/MCP smoke suite: 20/20 checks passed, including health, stats, catalogue, public pages, sitemap/robots, unauthenticated admin rejection, REST validation, MCP initialization, tool discovery and read-only skill search.
-- Staging workers.dev access is disabled outside test windows.
-- Production Worker code and schema have not been deployed or migrated. Public audit requests may still appear in the site's normal analytics counters.
+- Isolated staging HTTP/MCP smoke suite: the baseline 20/20 checks passed. The agent-readiness PR adds coverage for homepage JSON-LD/canonical metadata, trust pages, Markdown indexes, llms.txt, security.txt, sitemap coverage and helpful 404 responses; the expanded suite verifies homepage metadata, trust pages, Markdown indexes, llms.txt, security.txt, sitemap coverage and helpful 404 responses against the isolated staging Worker.
+- Staging workers.dev access is disabled outside test windows. The HTTP smoke workflow is manually gated by a `[staging-smoke]` commit marker.
+- Public trust pages and machine-readable agent guidance are included in the pending agent-readiness release.\n- Production Worker code and schema have not been deployed or migrated. Public audit requests may still appear in the site's normal analytics counters.
 - Authenticated admin approval/rejection still needs a final HTTP test with a securely supplied staging admin key before production release.
 
 ## Status

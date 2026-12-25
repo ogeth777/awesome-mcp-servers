@@ -1,0 +1,56 @@
+name: VirtualScope Registry Publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Validate and publish remote MCP listing
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install official MCP Registry publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCH="$(uname -m)"
+          case "$ARCH" in
+            x86_64) ARCH="amd64" ;;
+            aarch64|arm64) ARCH="arm64" ;;
+            *) echo "Unsupported runner architecture: $ARCH" >&2; exit 1 ;;
+          esac
+          ARCHIVE="$RUNNER_TEMP/mcp-publisher.tar.gz"
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_${ARCH}.tar.gz" -o "$ARCHIVE"
+          tar -xzf "$ARCHIVE" -C "$RUNNER_TEMP" mcp-publisher
+          chmod +x "$RUNNER_TEMP/mcp-publisher"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Validate Registry manifest
+        working-directory: projects/virtualscope
+        run: mcp-publisher validate
+      - name: Authenticate with GitHub device flow
+        run: mcp-publisher login github
+      - name: Publish VirtualScope
+        working-directory: projects/virtualscope
+        run: mcp-publisher publish
+      - name: Verify published Registry record
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.ogeth777/virtualscope&version=latest" \
+            -o "$RUNNER_TEMP/registry-result.json"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const result = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/registry-result.json", "utf8"));
+            const servers = result.servers ?? [];
+            if (!servers.some(item => item.server?.name === "io.github.ogeth777/virtualscope" || item.name === "io.github.ogeth777/virtualscope")) {
+              console.error(JSON.stringify(result, null, 2));
+              process.exit(1);
+            }
+            console.log("VirtualScope is present in the official MCP Registry.");
+          '

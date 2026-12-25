@@ -120,6 +120,9 @@ async function handleVirtualScopeMcp(request,env,ctx,baseHeaders){
  if(legacy&&method==="initialize"){
   return Response.json({jsonrpc:"2.0",id,result:{protocolVersion:"2025-11-25",capabilities:{tools:{listChanged:false}},serverInfo:VIRTUALSCOPE_SERVER_INFO,instructions:VIRTUALSCOPE_INSTRUCTIONS}},{headers:cors});
  }
+ if(modern&&method==="initialize"){
+  return Response.json({jsonrpc:"2.0",id,result:{protocolVersion:VIRTUALSCOPE_PROTOCOL_VERSION,capabilities:{tools:{listChanged:false}},serverInfo:VIRTUALSCOPE_SERVER_INFO,instructions:VIRTUALSCOPE_INSTRUCTIONS}},{headers:cors});
+ }
  if(legacy&&method==="notifications/initialized")return new Response(null,{status:202,headers:cors});
  if(method==="ping")return Response.json({jsonrpc:"2.0",id,result:{}},{headers:cors});
  if(method==="tools/list"){

@@ -71,6 +71,11 @@ try {
   try { tokenData = JSON.parse(token.json?.result?.content?.[0]?.text || "{}"); } catch {}
   record("MCP token profile", token.response.status === 200 && token.json?.result?.isError === false && tokenData?.token?.symbol === "CONVO", tokenData?.token?.symbol || "no token returned");
 
+  const chart = await mcp("tools/call", { name: "get_agent_price_history", arguments: { chain: "BASE", pool: "0x3268d7EFA254E648Ffe968664E47Ca226E27CD04", range: "7D" } }, "get_agent_price_history");
+  let chartData;
+  try { chartData = JSON.parse(chart.json?.result?.content?.[0]?.text || "{}"); } catch {}
+  record("MCP historical OHLCV", chart.response.status === 200 && chart.json?.result?.isError === false && Array.isArray(chartData?.candles) && chartData.candles.length > 0, `${chartData?.candles?.length ?? 0} genuine candles`);
+
   const snapshot = await mcp("tools/call", { name: "get_market_snapshot", arguments: { chain: "BASE" } }, "get_market_snapshot");
   let snapshotData;
   try { snapshotData = JSON.parse(snapshot.json?.result?.content?.[0]?.text || "{}"); } catch {}

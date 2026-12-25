@@ -47,6 +47,16 @@ try {
     });
     return { response, json };
   }
+  const init = await mcp("initialize", { protocolVersion: "2026-07-28" });
+  record("MCP initialize", init.response.status === 200 && init.json?.result?.protocolVersion === "2026-07-28", `HTTP ${init.response.status}`);
+
+  const legacyInit = await request("/mcp", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json, text/event-stream" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "initialize", params: { protocolVersion: "2025-11-25" } })
+  });
+  record("MCP legacy initialize", legacyInit.response.status === 200 && legacyInit.json?.result?.protocolVersion === "2025-11-25", `HTTP ${legacyInit.response.status}`);
+
   const tools = await mcp("tools/list");
   const toolNames = (tools.json?.result?.tools || []).map(x => x.name);
   record("MCP tools/list", tools.response.status === 200 && ["search_agent_tokens","list_agent_tokens","get_agent_token","get_agent_price_history","get_market_snapshot"].every(x => toolNames.includes(x)), `${toolNames.length} tools`);

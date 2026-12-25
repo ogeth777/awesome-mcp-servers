@@ -1,0 +1,65 @@
+name: VirtualScope Agent Readiness
+
+on:
+  push:
+    paths:
+      - "projects/virtualscope/**"
+      - ".github/workflows/virtualscope-agent-readiness.yml"
+  pull_request:
+    paths:
+      - "projects/virtualscope/**"
+      - ".github/workflows/virtualscope-agent-readiness.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "23 7 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  source-validation:
+    name: Validate Cloudflare Worker source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Worker JavaScript syntax
+        run: node --check projects/virtualscope/worker/src/index.js
+      - name: Check required agent interfaces
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const source = fs.readFileSync("projects/virtualscope/worker/src/index.js", "utf8");
+          const required = [
+            "withD3Edge(virtualScopeHandler)",
+            "search_agent_tokens",
+            "list_agent_tokens",
+            "get_agent_token",
+            "get_agent_price_history",
+            "get_market_snapshot",
+            "/llms.txt",
+            "/openapi.json",
+            "/.well-known/virtualscope.json",
+            "/mcp"
+          ];
+          const missing = required.filter(value => !source.includes(value));
+          if (missing.length) {
+            console.error("Missing required interfaces:", missing);
+            process.exit(1);
+          }
+          console.log("All VirtualScope agent interfaces are present.");
+          NODE
+
+  live-agent-smoke:
+    name: Test live MCP and discovery endpoints
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test production endpoints and read-only MCP tools
+        run: node projects/virtualscope/scripts/smoke.mjs

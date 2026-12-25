@@ -4,6 +4,8 @@ Public, read-only MCP server and REST API for discovering Virtuals Protocol AI a
 
 - Website: https://virtualscope.lol/
 - Agent connection guide: https://virtualscope.lol/agents
+- Claude setup: [docs/claude.md](docs/claude.md)
+- Official Registry publish guide: [docs/registry-publishing.md](docs/registry-publishing.md)
 - Remote MCP endpoint (Streamable HTTP): https://virtualscope.lol/mcp
 - OpenAPI 3.1: https://virtualscope.lol/openapi.json
 - LLM guidance: https://virtualscope.lol/llms.txt
@@ -54,4 +56,4 @@ Required Worker secrets (never commit their values):
 
 ## Official directories
 
-`server.json` is a proposed manifest for the official MCP Registry. It is not a claim that the listing has already been accepted or published. Submit and verify the registration separately after review.
+`server.json` is prepared and validated by the official `mcp-publisher` CLI in GitHub Actions. The listing is not published yet. After merging this project, run the manual **VirtualScope Registry Publish** workflow, authorize the GitHub device code as `ogeth777`, and let the workflow publish and verify the registry record. This action does not deploy or modify the Cloudflare Worker.

@@ -5,6 +5,7 @@ on:
     branches: ["main"]
     paths-ignore:
       - "projects/skillforge/**"
+      - "projects/virtualscope/**"
       - ".github/workflows/skillforge-worker.yml"
       - ".github/workflows/static.yml"
   workflow_dispatch:

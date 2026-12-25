@@ -28,7 +28,7 @@ All tools are read-only. The server requires no VirtualScope API key.
 
 ## D3 visitor statistics
 
-The agent analytics endpoint always reports the latest readiness result when the D3 key permits it. Seven-day counts and the per-agent breakdown require `usage:read` on the D3 API key stored in the Cloudflare Worker secret `DNA_API_KEY`. The currently configured key can perform fresh readiness checks but does not yet have `usage:read`; usage fields are therefore returned as unavailable, not zero. To enable them, create or update a D3 API key with **Read usage** permission, then replace the Cloudflare Worker secret `DNA_API_KEY` with that key. Never commit or share the key value.
+The agent analytics endpoint always reports the latest readiness result when the D3 key permits it. Seven-day counts and the per-agent breakdown require `usage:read` on a separate D3 reporting key. Keep `DNA_API_KEY` dedicated to the existing site middleware: do not replace it. Create a second D3 API key using **Reporting** or **Custom access**, grant **Usage → Read**, and store it as the optional Cloudflare Worker secret `D3_REPORTING_API_KEY`. Until that secret is added, readiness still works, while visit counts are explicitly unavailable. Never commit or share either key value.
 
 ## Data limitations
 
@@ -55,8 +55,9 @@ The smoke test checks the live public website, health endpoint, API and MCP tool
 Production currently runs on Cloudflare Workers with the D3 DNA Cloudflare adapter bundled into the Worker source.
 
 Required Worker secrets (never commit their values):
-- `DNA_API_KEY`
-- `DEXPAPRIKA_API_KEY`
+- `DNA_API_KEY` — existing D3 middleware/site-traffic key; keep this unchanged.
+- `D3_REPORTING_API_KEY` — optional separate D3 API key with `usage:read` for agent-visit reporting.
+- `DEXPAPRIKA_API_KEY` — DexPaprika history key.
 
 `wrangler.toml` is intentionally configured with `workers_dev = false` and no route mutation. Review the current Cloudflare custom-domain/route configuration before any production deployment. GitHub CI only validates and smoke-tests; it never deploys production automatically.
 

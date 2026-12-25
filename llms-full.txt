@@ -1,6 +1,6 @@
 # Awesome MCP Servers
 
-> Full Markdown catalog of 1941 hand-curated Model Context Protocol (MCP) servers. A shorter index lives at https://mcphq.org/llms.txt. The same records are published as JSON at https://mcphq.org/api/servers.json.
+> Full Markdown catalog of 1942 hand-curated Model Context Protocol (MCP) servers. A shorter index lives at https://mcphq.org/llms.txt. The same records are published as JSON at https://mcphq.org/api/servers.json.
 
 This file lists every server in the catalog. Descriptions are the catalog's one-sentence summaries, not the upstream README. `Backing: protocol` means the MCP project maintains the server. `Backing: vendor` means the named provider maintains it. `Backing: community` means an independent maintainer. Repository, license, pricing, transport, auth, install, and verified date are included only when the catalog has them. Remote endpoints are included only when the catalog lists an SSE or streamable HTTP URL.
 
@@ -18471,6 +18471,22 @@ Hosted Apify MCP toolkit for CISA KEV and NVD CVE data, SEC EDGAR filings, OpenF
 - Auth: api-key
 - Verified: 2026-12-19
 - Streamable HTTP endpoint: https://mcp.apify.com/?actors=vimplement/cisa-kev-nvd-cve-vulnerabilities-api,vimplement/sec-form-8k-material-events-api,vimplement/openfda-drug-shortages-ndc-approvals-api,vimplement/federal-register-rules-executive-orders-api,vimplement/sec-form-13f-hedge-fund-holdings-api,vimplement/sec-form-4-insider-trading-api,vimplement/usaspending-federal-contract-awards-api,vimplement/eu-ted-public-procurement-tenders-api,vimplement/openfda-medical-devices-recalls-api,vimplement/clinicaltrials-gov-studies-contacts-api,vimplement/sec-form-d-startup-funding-leads-api,vimplement/sam-gov-federal-contracts-api,vimplement/kalshi-polymarket-prediction-markets-api,vimplement/podcast-rss-host-email-episode-scraper,vimplement/website-contact-pixel-tech-enricher,vimplement/b2b-email-mx-smtp-deliverability-verifier,vimplement/ai-search-geo-llms-txt-readiness-auditor,vimplement/website-to-llm-markdown-rag-crawler,vimplement/shopify-store-product-catalog-monitor,vimplement/norway-brreg-company-lead-registry-scraper,vimplement/document-to-markdown,vimplement/career-site-jobs
+
+### VirtualScope
+
+Hosted read-only MCP server for discovering Virtuals Protocol AI-agent tokens, market pages, token profiles, and historical OHLCV data.
+
+- URL: https://virtualscope.lol/agents
+- Language: JavaScript
+- Provider: VirtualScope
+- Backing: community
+- Tags: virtuals-protocol, crypto, market-data, agent-discovery, remote
+- Category: Data, Analytics, and BI
+- Repository: https://github.com/ogeth777/awesome-mcp-servers
+- Transport: streamable-http
+- Auth: none
+- Verified: 2026-12-25
+- Streamable HTTP endpoint: https://virtualscope.lol/mcp
 
 ### Walmart Jobs API
 

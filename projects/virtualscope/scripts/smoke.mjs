@@ -59,7 +59,7 @@ try {
 
   const tools = await mcp("tools/list");
   const toolNames = (tools.json?.result?.tools || []).map(x => x.name);
-  record("MCP tools/list", tools.response.status === 200 && ["search_agent_tokens","list_agent_tokens","get_agent_token","get_agent_price_history","get_market_snapshot"].every(x => toolNames.includes(x)), `${toolNames.length} tools`);
+  record("MCP tools/list", tools.response.status === 200 && ["search_agent_tokens","list_agent_tokens","get_agent_token","get_agent_price_history","get_market_snapshot","get_site_agent_activity"].every(x => toolNames.includes(x)), `${toolNames.length} tools`);
 
   const search = await mcp("tools/call", { name: "search_agent_tokens", arguments: { query: "convo", chain: "BASE", pages: 3 } }, "search_agent_tokens");
   let searchData;
@@ -75,6 +75,14 @@ try {
   let chartData;
   try { chartData = JSON.parse(chart.json?.result?.content?.[0]?.text || "{}"); } catch {}
   record("MCP historical OHLCV", chart.response.status === 200 && chart.json?.result?.isError === false && Array.isArray(chartData?.candles) && chartData.candles.length > 0, `${chartData?.candles?.length ?? 0} genuine candles`);
+
+  const activity = await mcp("tools/call", { name: "get_site_agent_activity", arguments: {} }, "get_site_agent_activity");
+  let activityData;
+  try { activityData = JSON.parse(activity.json?.result?.content?.[0]?.text || "{}"); } catch {}
+  record("MCP D3 readiness", activity.response.status === 200 && activity.json?.result?.isError === false && activityData?.readiness?.ready === true && activityData?.readiness?.passed === 4, `${activityData?.readiness?.passed ?? 0}/4 D3 checks; usage permission: ${activityData?.permissions?.usageRead === true ? "enabled" : activityData?.permissions?.usageRead === false ? "not granted" : "unknown"}`);
+
+  const analytics = await request("/api/agent-analytics");
+  record("D3 agent analytics API", analytics.response.status === 200 && analytics.json?.readiness?.ready === true && analytics.json?.readiness?.passed === 4 && analytics.json?.permissions?.usageRead !== undefined, `HTTP ${analytics.response.status}; usage available: ${analytics.json?.availability?.usage ?? false}`);
 
   const snapshot = await mcp("tools/call", { name: "get_market_snapshot", arguments: { chain: "BASE" } }, "get_market_snapshot");
   let snapshotData;

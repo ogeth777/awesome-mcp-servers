@@ -23127,6 +23127,33 @@
     "backing": "vendor"
   },
   {
+    "name": "VirtualScope",
+    "url": "https://virtualscope.lol/agents",
+    "description": "Hosted read-only MCP server for discovering Virtuals Protocol AI-agent tokens, market pages, token profiles, and historical OHLCV data.",
+    "category": "data-analytics-and-bi",
+    "language": "JavaScript",
+    "provider": "VirtualScope",
+    "tags": [
+      "virtuals-protocol",
+      "crypto",
+      "market-data",
+      "agent-discovery",
+      "remote"
+    ],
+    "repository": "https://github.com/ogeth777/awesome-mcp-servers",
+    "transport": [
+      "streamable-http"
+    ],
+    "endpoints": {
+      "streamableHttp": "https://virtualscope.lol/mcp"
+    },
+    "auth": [
+      "none"
+    ],
+    "backing": "community",
+    "verified": "2026-12-25"
+  },
+  {
     "name": "Tentek Poster",
     "url": "https://tentekposter.ru",
     "description": "Draft, edit and publish posts on vc.ru, Habr and Dzen through a companion browser extension.",

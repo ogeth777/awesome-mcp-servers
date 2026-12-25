@@ -11,6 +11,7 @@ Public, read-only MCP server and REST API for discovering Virtuals Protocol AI a
 - LLM guidance: https://virtualscope.lol/llms.txt
 - Discovery manifest: https://virtualscope.lol/.well-known/virtualscope.json
 - Worker health: https://virtualscope.lol/health
+- D3 agent analytics: https://virtualscope.lol/api/agent-analytics
 
 ## MCP tools
 
@@ -21,8 +22,13 @@ Public, read-only MCP server and REST API for discovering Virtuals Protocol AI a
 | `get_agent_token` | Fetch one token profile by chain and contract address. |
 | `get_agent_price_history` | Fetch genuine OHLCV candles from DexPaprika. |
 | `get_market_snapshot` | Return first-page sample aggregates and rankings, with the full source token count separately labelled. |
+| `get_site_agent_activity` | Read D3 agent-readiness and seven-day traffic totals; detailed usage requires the D3 `usage:read` permission. |
 
 All tools are read-only. The server requires no VirtualScope API key.
+
+## D3 visitor statistics
+
+The agent analytics endpoint always reports the latest readiness result when the D3 key permits it. Seven-day counts and the per-agent breakdown require `usage:read` on the D3 API key stored in the Cloudflare Worker secret `DNA_API_KEY`. The currently configured key can perform fresh readiness checks but does not yet have `usage:read`; usage fields are therefore returned as unavailable, not zero. To enable them, create or update a D3 API key with **Read usage** permission, then replace the Cloudflare Worker secret `DNA_API_KEY` with that key. Never commit or share the key value.
 
 ## Data limitations
 

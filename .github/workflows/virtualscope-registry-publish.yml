@@ -2,8 +2,13 @@ name: VirtualScope Registry Publish
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "virtualscope-v*"
+    paths:
+      - "projects/virtualscope/server.json"
+      - ".github/workflows/virtualscope-registry-publish.yml"
   workflow_dispatch:
 
 permissions:

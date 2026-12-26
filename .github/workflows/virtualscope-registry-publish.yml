@@ -1,10 +1,18 @@
 name: VirtualScope Registry Publish
 
 on:
+  push:
+    tags:
+      - "virtualscope-v*"
   workflow_dispatch:
 
 permissions:
   contents: read
+  id-token: write
+
+concurrency:
+  group: virtualscope-registry-publish
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -32,12 +40,12 @@ jobs:
       - name: Validate Registry manifest
         working-directory: projects/virtualscope
         run: mcp-publisher validate
-      - name: Authenticate with GitHub device flow
-        run: mcp-publisher login github
+      - name: Authenticate with GitHub Actions OIDC
+        run: mcp-publisher login github-oidc
       - name: Publish VirtualScope
         working-directory: projects/virtualscope
         run: mcp-publisher publish
-      - name: Verify published Registry record
+      - name: Verify published Registry version
         shell: bash
         run: |
           set -euo pipefail
@@ -47,10 +55,16 @@ jobs:
           node --input-type=module -e '
             import fs from "node:fs";
             const result = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/registry-result.json", "utf8"));
-            const servers = result.servers ?? [];
-            if (!servers.some(item => item.server?.name === "io.github.ogeth777/virtualscope" || item.name === "io.github.ogeth777/virtualscope")) {
+            const published = (result.servers ?? []).map(item => item.server ?? item);
+            const server = published.find(item => item.name === "io.github.ogeth777/virtualscope");
+            if (!server) {
               console.error(JSON.stringify(result, null, 2));
               process.exit(1);
             }
-            console.log("VirtualScope is present in the official MCP Registry.");
+            const manifest = JSON.parse(fs.readFileSync("projects/virtualscope/server.json", "utf8"));
+            if (server.version !== manifest.version) {
+              console.error("Registry version mismatch:", server.version, "expected", manifest.version);
+              process.exit(1);
+            }
+            console.log("VirtualScope is present in the official MCP Registry at version " + server.version + ".");
           '

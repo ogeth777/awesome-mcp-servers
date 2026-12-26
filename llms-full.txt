@@ -14473,6 +14473,7 @@ Read-only MCP for Virtuals agent discovery, UID profiles, token markets and USD 
 - Auth: none
 - Verified: 2026-12-26
 - Streamable HTTP endpoint: https://virtualscope.lol/mcp
+
 ### Voicefinder
 
 Text to speech from an MCP client: pick from 800+ voices in 55+ languages, add emotion tags and sound effects, see a quote, then generate studio audio.

@@ -29,8 +29,6 @@ If this list saves you time, please ⭐ star the repo. It helps other people fin
 
 ## Quick Links
 
-- [SkillForge project](projects/skillforge/README.md): maintained documentation and client integration guides for a published remote MCP server
-
 - <a href="https://mcphq.org/" target="_blank" rel="noopener noreferrer">mcpHQ directory</a>: search, filter, and install servers
 - <a href="https://mcphq.org/changelog/" target="_blank" rel="noopener noreferrer">Weekly changelog</a>: new protocol and vendor servers, plus removals
 - <a href="https://mcphq.org/stack/" target="_blank" rel="noopener noreferrer">Stack builder</a>: merge several servers into one client config

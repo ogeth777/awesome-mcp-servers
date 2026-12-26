@@ -24181,6 +24181,33 @@
     "backing": "community"
   },
   {
+    "name": "VirtualScope",
+    "url": "https://virtualscope.lol/agents",
+    "description": "Read-only MCP for Virtuals agent discovery, UID profiles, token markets and USD OHLCV.",
+    "category": "ai-agents-and-memory",
+    "language": "JavaScript",
+    "provider": "VirtualScope",
+    "tags": [
+      "agents",
+      "virtuals-protocol",
+      "crypto-markets",
+      "market-data",
+      "remote"
+    ],
+    "backing": "vendor",
+    "repository": "https://github.com/ogeth777/awesome-mcp-servers",
+    "transport": [
+      "streamable-http"
+    ],
+    "endpoints": {
+      "streamableHttp": "https://virtualscope.lol/mcp"
+    },
+    "auth": [
+      "none"
+    ],
+    "verified": "2026-12-26"
+  },
+  {
     "name": "SubmitMyDir",
     "url": "https://submitmydir.com/connect",
     "description": "Launch your product across 50+ startup & AI directories.",

@@ -1,5 +1,7 @@
 # VirtualScope — Virtuals Ecosystem Agent Intelligence
 
+[![Listed on mcpHQ](https://img.shields.io/badge/Listed%20on-mcpHQ-8A2BE2)](https://github.com/mcpHQ/awesome-mcp-servers)
+
 Public, read-only MCP server and REST API for discovering, researching and comparing Virtuals Protocol projects and AI-agent tokens.
 
 - Website: https://virtualscope.lol/

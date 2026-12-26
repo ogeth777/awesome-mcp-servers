@@ -39,18 +39,6 @@ jobs:
       - name: Verify generated README and category lists
         run: npm run check-generated
 
-      - name: Diagnose generated catalog differences (temporary)
-        if: failure()
-        run: |
-          npm run generate
-          echo "Generated file changes:"
-          git status --short
-          git diff --stat
-          echo "README / category diff excerpt:"
-          git diff -- README.md catalog/ai-agents-and-memory.md | head -300
-          echo "LLM diff excerpt:"
-          git diff -- llms.txt llms-full.txt | head -300
-
       - name: Build website
         run: npm run build-site
 

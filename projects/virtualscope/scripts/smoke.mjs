@@ -32,16 +32,16 @@ try {
   record("agent connection guide", agents.response.status === 200 && agents.body.includes("/mcp") && agents.body.includes("get_agent_token"), `HTTP ${agents.response.status}`);
 
   const skill = await request("/SKILL.md");
-  record("public agent SKILL.md", skill.response.status === 200 && skill.body.includes("stable UID") && skill.body.includes("netVolume24h"), `HTTP ${skill.response.status}`);
+  record("public agent SKILL.md", skill.response.status === 200 && skill.body.includes("stable UID") && skill.body.includes("netVolume24h") && skill.body.includes("Official MCP Registry"), `HTTP ${skill.response.status}`);
 
   const llms = await request("/llms.txt");
   record("llms.txt", llms.response.status === 200 && llms.body.includes("search_agent_tokens") && llms.body.includes("/SKILL.md"), `HTTP ${llms.response.status}`);
 
   const openapi = await request("/openapi.json");
-  record("OpenAPI 3.1 / v1.3.0", openapi.response.status === 200 && openapi.json?.openapi === "3.1.0" && openapi.json?.info?.version === "1.3.0", `HTTP ${openapi.response.status}; v${openapi.json?.info?.version || "unknown"}`);
+  record("OpenAPI 3.1 / v1.3.0", openapi.response.status === 200 && openapi.json?.openapi === "3.1.0" && openapi.json?.info?.version === "1.3.0" && openapi.json?.["x-mcp-registry"]?.includes("registry.modelcontextprotocol.io"), `HTTP ${openapi.response.status}; v${openapi.json?.info?.version || "unknown"}`);
 
   const manifest = await request("/.well-known/virtualscope.json");
-  record("agent manifest", manifest.response.status === 200 && manifest.json?.mcp?.url === BASE + "/mcp" && manifest.json?.documentation?.skill === BASE + "/SKILL.md", `HTTP ${manifest.response.status}`);
+  record("agent manifest", manifest.response.status === 200 && manifest.json?.mcp?.url === BASE + "/mcp" && manifest.json?.documentation?.skill === BASE + "/SKILL.md" && manifest.json?.registry?.id === "io.github.ogeth777/virtualscope" && manifest.json?.registry?.url?.includes("registry.modelcontextprotocol.io"), `HTTP ${manifest.response.status}`);
 
   const robots = await request("/robots.txt");
   record("robots agent discovery", robots.response.status === 200 && robots.body.includes("Sitemap:") && robots.body.includes("/SKILL.md"), `HTTP ${robots.response.status}`);

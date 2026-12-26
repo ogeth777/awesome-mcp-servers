@@ -1,0 +1,48 @@
+name: Regenerate mcpHQ Catalog
+
+on:
+  push:
+    branches:
+      - virtualscope-mcphq-catalog
+    paths:
+      - "data/servers.json"
+      - ".github/workflows/regenerate-mcphq-catalog.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regenerate-mcphq-catalog
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Generate all catalog artifacts
+        run: npm run generate
+      - name: Validate source and generated artifacts
+        run: |
+          npm run validate
+          npm run check-generated
+      - name: Commit generated catalog files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md catalog llms.txt llms-full.txt data/changelog.json CHANGELOG.md
+          if git diff --cached --quiet; then
+            echo "Generated catalog is already current."
+            exit 0
+          fi
+          git commit -m "chore: regenerate mcpHQ catalog from servers.json"
+          git push origin HEAD:virtualscope-mcphq-catalog

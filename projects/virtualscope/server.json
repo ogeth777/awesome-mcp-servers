@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ogeth777/virtualscope",
   "title": "VirtualScope",
-  "description": "Search Virtuals AI agents, token markets and historical OHLCV data.",
+  "description": "Read-only MCP for Virtuals agent discovery, UID profiles, token markets and USD OHLCV.",
   "repository": {
     "url": "https://github.com/ogeth777/awesome-mcp-servers",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.3.0",
   "remotes": [
     {
       "type": "streamable-http",

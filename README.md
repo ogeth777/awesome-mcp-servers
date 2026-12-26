@@ -29,8 +29,7 @@ If this list saves you time, please ⭐ star the repo. It helps other people fin
 
 ## Quick Links
 
-- [SkillForge project](projects/skillforge/README.md): public remote MCP catalogue for reusable AI-agent skills
-- [VirtualScope project](projects/virtualscope/README.md): public read-only MCP for Virtuals Protocol agents, project profiles, markets and historical USD price data
+- [SkillForge project](projects/skillforge/README.md): maintained documentation and client integration guides for a published remote MCP server
 
 - <a href="https://mcphq.org/" target="_blank" rel="noopener noreferrer">mcpHQ directory</a>: search, filter, and install servers
 - <a href="https://mcphq.org/changelog/" target="_blank" rel="noopener noreferrer">Weekly changelog</a>: new protocol and vendor servers, plus removals

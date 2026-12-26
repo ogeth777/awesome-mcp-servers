@@ -16,9 +16,13 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: virtualscope-agent-readiness-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   source-validation:
-    name: Validate Cloudflare Worker source
+    name: Validate production Worker source and Registry manifest
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +49,7 @@ jobs:
       - name: Validate official MCP Registry manifest
         working-directory: projects/virtualscope
         run: mcp-publisher validate
-      - name: Check required agent interfaces
+      - name: Check production agent interfaces and identity support
         run: |
           node --input-type=module <<'NODE'
           import fs from "node:fs";
@@ -57,9 +61,14 @@ jobs:
             "get_agent_token",
             "get_agent_price_history",
             "get_market_snapshot",
+            "get_site_agent_activity",
+            "filters[uid]",
+            "totalSupply",
+            "/SKILL.md",
             "/llms.txt",
             "/openapi.json",
             "/.well-known/virtualscope.json",
+            "/sitemap.xml",
             "/mcp"
           ];
           const missing = required.filter(value => !source.includes(value));
@@ -71,12 +80,12 @@ jobs:
           NODE
 
   live-agent-smoke:
-    name: Test live MCP and discovery endpoints
+    name: Test production human and AI-agent workflows
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Test production endpoints and read-only MCP tools
+      - name: Test live website, API, discovery, and read-only MCP tools
         run: node projects/virtualscope/scripts/smoke.mjs

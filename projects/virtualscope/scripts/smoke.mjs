@@ -32,7 +32,7 @@ try {
   record("agent connection guide", agents.response.status === 200 && agents.body.includes("/mcp") && agents.body.includes("get_agent_token"), `HTTP ${agents.response.status}`);
 
   const skill = await request("/SKILL.md");
-  record("public agent SKILL.md", skill.response.status === 200 && skill.body.includes("stable Virtuals UID") && skill.body.includes("netVolume24h"), `HTTP ${skill.response.status}`);
+  record("public agent SKILL.md", skill.response.status === 200 && skill.body.includes("stable UID") && skill.body.includes("netVolume24h"), `HTTP ${skill.response.status}`);
 
   const llms = await request("/llms.txt");
   record("llms.txt", llms.response.status === 200 && llms.body.includes("search_agent_tokens") && llms.body.includes("/SKILL.md"), `HTTP ${llms.response.status}`);

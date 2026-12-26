@@ -119,6 +119,6 @@ Validate it with:
 mcp-publisher validate
 ```
 
-The **VirtualScope Registry Publish** GitHub Actions workflow uses GitHub Actions OIDC; it does not require a Personal Access Token, interactive device code, Cloudflare credentials or a production deployment. It can be run manually after review or by pushing a version tag. The workflow publishes the manifest and verifies the Registry response.
+The **VirtualScope Registry Publish** GitHub Actions workflow uses GitHub Actions OIDC; it does not require a Personal Access Token, interactive device code, Cloudflare credentials or a production deployment. It runs automatically when the manifest is merged into `main`, and can also be run manually or by pushing a version tag. The workflow publishes the manifest and verifies the Registry response.
 
 The Registry listing is separate from the website and Worker deployment. A successful Registry publish does not change production infrastructure.

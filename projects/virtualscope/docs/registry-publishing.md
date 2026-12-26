@@ -20,9 +20,9 @@ mcp-publisher validate
 
 The **VirtualScope Registry Publish** workflow uses GitHub Actions OIDC. It does not require a Personal Access Token, interactive device code, Cloudflare credentials or a Worker deployment.
 
-The workflow can be started in either of two ways:
-- Push a version tag matching `virtualscope-v*` (for example `virtualscope-v1.3.0`).
-- Select **Actions → VirtualScope Registry Publish → Run workflow** on the default branch.
+Publication starts automatically when a change to `projects/virtualscope/server.json` is merged into `main`. It can also be started by:
+- Pushing a version tag matching `virtualscope-v*` (for example `virtualscope-v1.3.0`).
+- Selecting **Actions → VirtualScope Registry Publish → Run workflow** on the default branch.
 
 The workflow:
 1. Checks out the repository.

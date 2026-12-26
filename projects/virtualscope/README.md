@@ -15,6 +15,7 @@ Public, read-only MCP server and REST API for discovering, researching and compa
 - Worker health: https://virtualscope.lol/health
 - D3 readiness and optional agent analytics: https://virtualscope.lol/api/agent-analytics
 - Official Registry identifier: `io.github.ogeth777/virtualscope`
+- Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.ogeth777%2Fvirtualscope&version=latest
 
 ## Connect
 

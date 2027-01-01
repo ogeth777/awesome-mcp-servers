@@ -13028,9 +13028,9 @@ Preview local stdio MCP server checks finite candidate proposals against separat
 
 ### DOMA CATCHER
 
-Free browser-based Web3 game with a hosted 17-tool read-only MCP for agent missions, domain-catalog search, Knowledge Vault articles, public DNS/RDAP lookups and DNS-security reviews.
+Free browser-based Web3 game with a hosted Streamable HTTP MCP in Production v1.7.0, exposing 20 read-only tools for agent missions, Doma catalog search, a source-linked Knowledge Vault, public DNS/RDAP research and DNS-security audits.
 
-- URL: https://www.crytoedge.xyz/
+- URL: https://www.crytoedge.xyz/agents.html
 - Language: JavaScript
 - Provider: Community
 - Backing: community
@@ -13040,9 +13040,7 @@ Free browser-based Web3 game with a hosted 17-tool read-only MCP for agent missi
 - Pricing: free
 - Transport: streamable-http
 - Auth: none
-- Verified: 2026-12-21
 - Streamable HTTP endpoint: https://www.crytoedge.xyz/api/mcp
-
 ### Easy-Peasy.AI
 
 Hosted Easy-Peasy.AI server: run 200+ writing templates, create and edit images, make AI videos, turn text into speech and transcribe audio or video from any MCP client, with OAuth sign-in or an API key.
